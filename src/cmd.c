@@ -19,8 +19,17 @@
 static bool shell_cd(word_t *dir)
 {
 	/* TODO: Execute cd. */
+	char* p_dir = get_word(dir);
+	int ret = chdir(p_dir);
+	free(p_dir);
 
-	return 0;
+	if (ret == -1) {
+		perror("cd");///posibile erori la checker
+		//fprintf(stderr, "no such file or directory\n");
+		return false;
+	} else {
+		return true;
+	}
 }
 
 /**
